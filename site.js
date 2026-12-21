@@ -3,7 +3,10 @@ var nav = document.querySelector('.nav');
 // The name heading on the home page; project pages have no name heading, so the name shows once scrolled.
 var nameHeading = document.querySelector('body:not(.sub) main h1, body:not(.sub) header h1');
 function onScroll() {
-  nav.classList.toggle('scrolled', window.scrollY > 12);
+  // hysteresis so the bar can't flick on/off around one scroll position
+  var y = window.scrollY, on = nav.classList.contains('scrolled');
+  if (!on && y > 12) nav.classList.add('scrolled');
+  else if (on && y < 4) nav.classList.remove('scrolled');
   var show = nameHeading
     ? nameHeading.getBoundingClientRect().bottom <= nav.offsetHeight - 6   // heading fully tucked under the bar
     : true;

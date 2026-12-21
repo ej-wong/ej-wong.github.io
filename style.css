@@ -83,8 +83,8 @@ figure { margin: 0; }
   display: flex; justify-content: space-between; align-items: center;
 }
 .brand { color: var(--text); font-weight: 500; font-size: 19px; }
-.nav-inner { transition: padding 0.35s ease; }
-.nav:not(.scrolled) .nav-inner { padding-top: 18px; padding-bottom: 18px; }
+/* constant bar height: a bar that shrinks on scroll shifts the page under it and makes text jitter */
+.nav-inner { padding-top: 16px; padding-bottom: 16px; }
 .brand:hover { text-decoration: none; }
 .nav-links { display: flex; align-items: center; gap: 22px; }
 .nav-links a { color: var(--soft); font-size: 18px; }
@@ -388,11 +388,12 @@ html.game-open, html.game-open body { overflow: hidden; }
 
 /* name in the top bar: appears only once the page's own name heading has scrolled under the bar */
 .brand {
-  opacity: 0; transform: translateY(8px); filter: blur(2px); pointer-events: none;
-  transition: opacity 0.5s cubic-bezier(.2,.7,.2,1), transform 0.5s cubic-bezier(.2,.7,.2,1), filter 0.5s ease;
+  /* opacity + transform only, kept on its own layer, so the text is never re-rasterised mid-way (no blur filter) */
+  opacity: 0; transform: translate3d(0, 8px, 0); will-change: opacity, transform; pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(.2,.7,.2,1), transform 0.5s cubic-bezier(.2,.7,.2,1);
 }
-.nav.show-name .brand { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-@media (prefers-reduced-motion: reduce) { .brand { transition: opacity 0.2s linear; transform: none; filter: none; } }
+.nav.show-name .brand { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .brand { transition: opacity 0.2s linear; transform: none; } }
 .sub .brand { transition: none; }
 .highlights.two { grid-template-columns: 1fr 1fr; }
 .project-page .lede { margin: 56px 0 0; }
@@ -411,7 +412,7 @@ html.game-open, html.game-open body { overflow: hidden; }
 .buttons a::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%; z-index: -1; pointer-events: none;
   background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
-  transform: skewX(-18deg) translateX(0); animation: btn-gloss 4.2s cubic-bezier(.4,0,.4,1) infinite;
+  transform: skewX(-18deg) translateX(0); will-change: transform; animation: btn-gloss 4.2s cubic-bezier(.4,0,.4,1) infinite;
 }
 [data-theme="dark"] .buttons a::before { background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%); }
 .project:nth-of-type(2) .buttons a::before { animation-delay: 0.5s; }

@@ -27,7 +27,8 @@
     <div class="nav-inner">
       <a class="brand" href="#about" aria-hidden="true" tabindex="-1">Eu Joe Wong</a>
       <div class="nav-links">
-        <a href="#about">about</a>
+        <a href="#about">home</a>
+        <a href="#news">news</a>
         <a href="#projects">projects</a>
         <button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
@@ -40,17 +41,17 @@
   <main>
     <section id="about" class="about">
       <header class="intro">
-        <h1>Eu Joe Wong</h1>
+        <div class="name-row">
+          <h1>Eu Joe Wong</h1>
+          <span class="flags"><span class="flag-wrap" data-label="Malaysia" tabindex="0"><svg class="flag flag-my" viewBox="0 0 28 14" role="img" aria-label="Malaysia"><rect width="28" height="14" fill="#fff"/><rect y="0" width="28" height="1" fill="#CC0001"/><rect y="2" width="28" height="1" fill="#CC0001"/><rect y="4" width="28" height="1" fill="#CC0001"/><rect y="6" width="28" height="1" fill="#CC0001"/><rect y="8" width="28" height="1" fill="#CC0001"/><rect y="10" width="28" height="1" fill="#CC0001"/><rect y="12" width="28" height="1" fill="#CC0001"/><rect width="14" height="8" fill="#010066"/><circle cx="5.4" cy="4" r="3" fill="#FC0"/><circle cx="6.2" cy="4" r="2.55" fill="#010066"/><polygon points="10.40,1.75 10.61,3.07 11.38,1.97 10.99,3.26 12.16,2.60 11.26,3.59 12.59,3.50 11.35,4.00 12.59,4.50 11.26,4.41 12.16,5.40 10.99,4.74 11.38,6.03 10.61,4.93 10.40,6.25 10.19,4.93 9.42,6.03 9.81,4.74 8.64,5.40 9.54,4.41 8.21,4.50 9.45,4.00 8.21,3.50 9.54,3.59 8.64,2.60 9.81,3.26 9.42,1.97 10.19,3.07" fill="#FC0"/></svg></span></span>
+        </div>
         <p class="subtitle">Hi, I’m Joe!</p>
       </header>
 
       <div class="about-body">
-        <figure class="portrait">
-          <img src="images/profile.jpg" alt="Photo of Eu Joe Wong" width="260" height="300">
-          <figcaption><span class="flags"><span class="flag-wrap" data-label="Malaysia" tabindex="0"><svg class="flag flag-my" viewBox="0 0 28 14" role="img" aria-label="Malaysia"><rect width="28" height="14" fill="#fff"/><rect y="0" width="28" height="1" fill="#CC0001"/><rect y="2" width="28" height="1" fill="#CC0001"/><rect y="4" width="28" height="1" fill="#CC0001"/><rect y="6" width="28" height="1" fill="#CC0001"/><rect y="8" width="28" height="1" fill="#CC0001"/><rect y="10" width="28" height="1" fill="#CC0001"/><rect y="12" width="28" height="1" fill="#CC0001"/><rect width="14" height="8" fill="#010066"/><circle cx="5.4" cy="4" r="3" fill="#FC0"/><circle cx="6.2" cy="4" r="2.55" fill="#010066"/><polygon points="10.40,1.75 10.61,3.07 11.38,1.97 10.99,3.26 12.16,2.60 11.26,3.59 12.59,3.50 11.35,4.00 12.59,4.50 11.26,4.41 12.16,5.40 10.99,4.74 11.38,6.03 10.61,4.93 10.40,6.25 10.19,4.93 9.42,6.03 9.81,4.74 8.64,5.40 9.54,4.41 8.21,4.50 9.45,4.00 8.21,3.50 9.54,3.59 8.64,2.60 9.81,3.26 9.42,1.97 10.19,3.07" fill="#FC0"/></svg></span><span class="flag-wrap" data-label="Switzerland" tabindex="0"><svg class="flag flag-ch" viewBox="0 0 32 32" role="img" aria-label="Switzerland"><rect width="32" height="32" fill="#DA291C"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg></span></span></figcaption>
-        </figure>
+        <div class="about-text">
         <p>
-          I'm an MSc student in Mechanical Engineering at <a href="https://ethz.ch">ETH Zürich</a>,
+          I'm a master student in Mechanical Engineering at <a href="https://ethz.ch">ETH Zürich</a>,
           currently working on my semester project at the <a href="https://crl.ethz.ch">Computational Robotics Lab</a>.
           Previously, I received my bachelor's degree in Mechanical Engineering at <a href="https://www.ucl.ac.uk/">University College London</a>.
         </p>
@@ -70,14 +71,35 @@
           <a href="https://github.com/ej-wong">github</a>
           <a href="https://www.linkedin.com/in/eujoewong/" target="_blank" rel="noopener">linkedin</a>
         </p>
+        </div>
+        <figure class="portrait">
+          <img src="images/profile.jpg" alt="Photo of Eu Joe Wong" width="260" height="300">
+        </figure>
       </div>
+    </section>
+
+    <section id="news" class="news">
+      <h2>news</h2>
+      <ul class="news-list" tabindex="0" aria-label="News">
+        <li><span class="news-date">Sep 2026</span><span>I started my semester project at the <a href="https://crl.ethz.ch">Computational Robotics Lab</a>, <a href="https://ethz.ch">ETH Zürich</a>.</span></li>
+        <li><span class="news-date">Sep 2026</span><span>I was awarded 3rd place in the <a href="https://idsc.ethz.ch/education/lectures/recursive-estimation.html">Recursive Estimation</a> programming competition by Prof. Raffaello D’Andrea, <a href="https://ethz.ch">ETH Zürich</a>.</span></li>
+        <li><span class="news-date">Sep 2026</span><span>I was appointed motion control team lead of <a href="https://nomadz.ethz.ch/">NomadZ</a>, the RoboCup humanoid soccer team of <a href="https://ethz.ch">ETH Zürich</a>.</span></li>
+        <li><span class="news-date">Mar 2026</span><span>I was a guest speaker in the course <em>Industrial Perspectives on Operations Management</em> at <a href="https://mtec.ethz.ch/">D-MTEC</a>, <a href="https://ethz.ch">ETH Zürich</a>, presenting my autoinjector work from my time at <a href="https://www.takeda.com/">Takeda Pharmaceuticals</a>.</span></li>
+        <li><span class="news-date">Sep 2025</span><span>I started my master’s degree in Mechanical Engineering at <a href="https://ethz.ch">ETH Zürich</a>.</span></li>
+        <li><span class="news-date">Jun 2025</span><span>I started my 3-month internship as a Device Manufacturing Intern at <a href="https://www.takeda.com/">Takeda Pharmaceuticals</a> in Zurich, Switzerland. I focused on mechanistic modelling of autoinjectors.</span></li>
+        <li><span class="news-date">Jun 2024</span><span>I received my bachelor’s degree in Mechanical Engineering from <a href="https://www.ucl.ac.uk/">UCL</a> with First Class Honours, ranked 1st in the cohort.</span></li>
+        <li><span class="news-date">Jul 2023</span><span>I started my 2-month internship as an Engineering Intern at <a href="https://www.takeda.com/">Takeda Pharmaceuticals</a> in Linz, Austria.</span></li>
+        <li><span class="news-date">Jun 2022</span><span>I started my 3-month internship as a Technology Consulting Trainee at <a href="https://www.deloitte.com/">Deloitte</a> in Zurich, Switzerland.</span></li>
+        <li><span class="news-date">Jan 2022</span><span>I was awarded 1st place at the <a href="https://www.ucl.ac.uk/engineering/mechanical-engineering">UCL Mechanical Engineering</a> Mechathon for an autonomous parcel-delivery vehicle.</span></li>
+        <li><span class="news-date">Sep 2021</span><span>I started my bachelor’s degree in Mechanical Engineering at <a href="https://www.ucl.ac.uk/">UCL</a>.</span></li>
+      </ul>
     </section>
 
     <section id="projects" class="projects">
       <h2>projects</h2>
 
       <article class="project" id="p-bfm">
-        <figure class="thumb"><video src="videos/bfm_thumb_loop.mp4" poster="images/bfm_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot running an obstacle course"></video></figure>
+        <figure class="thumb"><video src="videos/bfm_thumb_loop.mp4?v=3" poster="images/bfm_thumb_poster.jpg?v=3" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot running an obstacle course"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/behavior-foundation-model.html">Discrete-Skill Behaviour Foundation Model for Humanoid Whole&#8209;Body Control</a></h3>
           <p class="meta"><em>Computational Robotics Lab, ETH Zürich</em> &middot; 2026</p>
@@ -89,7 +111,7 @@
       </article>
 
       <article class="project" id="p-towers">
-        <figure class="thumb"><video src="videos/block_stacking_thumb_loop.mp4" poster="images/block_stacking_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot hand stacking blocks"></video></figure>
+        <figure class="thumb"><video src="videos/block_stacking_thumb_loop.mp4?v=2" poster="images/block_stacking_thumb_poster.jpg?v=2" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot hand stacking blocks"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/block-stacking.html">Building Tall and Stable Towers with Dexterous Hands</a></h3>
           <p class="meta"><em>Soft Robotics Lab, ETH Zürich</em> &middot; 2026</p>
@@ -101,7 +123,7 @@
       </article>
 
       <article class="project" id="p-soccer">
-        <figure class="thumb"><video src="videos/robocup_thumb_loop.mp4" poster="videos/robocup_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot dribbling a ball in simulation"></video></figure>
+        <figure class="thumb"><video src="videos/robocup_thumb_loop.mp4?v=2" poster="videos/robocup_thumb_poster.jpg?v=2" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot dribbling a ball in simulation"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/eth-robocup.html">Learning Soccer Skills for the Booster K1 Humanoid</a></h3>
           <p class="meta"><em>NomadZ RoboCup Team, ETH Zürich</em> &middot; 2026</p>

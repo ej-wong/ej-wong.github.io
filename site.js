@@ -186,3 +186,13 @@ document.querySelectorAll('.game').forEach(function (box) {
     }, 120);
   });
 })();
+
+// news list: drop the bottom fade once scrolled to the end
+(function () {
+  var list = document.querySelector('.news-list');
+  if (!list) return;
+  function check() { list.classList.toggle('at-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2); }
+  list.addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  check();
+})();

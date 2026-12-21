@@ -1,6 +1,14 @@
 // shared by all pages: frosted top bar on scroll + light/dark toggle
 var nav = document.querySelector('.nav');
-function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 12); }
+// The name heading on the home page; project pages have no name heading, so the name shows once scrolled.
+var nameHeading = document.querySelector('body:not(.sub) main h1, body:not(.sub) header h1');
+function onScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 12);
+  var show = nameHeading
+    ? nameHeading.getBoundingClientRect().bottom <= nav.offsetHeight - 6   // heading fully tucked under the bar
+    : true;
+  nav.classList.toggle('show-name', show);
+}
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

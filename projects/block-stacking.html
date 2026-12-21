@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Block Stacking | Eu Joe Wong</title>
+  <title>Building Tall and Stable Towers with Dexterous Hands | Eu Joe Wong</title>
   <meta name="description" content="Eu Joe Wong, MSc Mechanical Engineering at ETH Zürich. Robot learning for humanoids.">
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     })();
   </script>
@@ -20,6 +20,7 @@
 <body class="sub">
   <nav class="nav">
     <div class="nav-inner">
+      <a class="brand" href="../index.html#about" aria-hidden="true" tabindex="-1">Eu Joe Wong</a>
       <div class="nav-links">
         <a href="../index.html#about">about</a>
         <a href="../index.html#projects">projects</a>
@@ -33,40 +34,69 @@
 
   <main class="project-page">
     <a class="back" href="../index.html#projects">&larr; all projects</a>
-    <h1>Block Stacking</h1>
+    <h1>Building Tall and Stable Towers with Dexterous Hands</h1>
     <p class="meta"><em>Soft Robotics Lab, ETH Zürich</em> &middot; 2026</p>
-    <p class="buttons"><span class="soon">paper &middot; coming soon</span></p>
+    <p class="people"><span class="n">Alessandro Sica</span>, <span class="n">Christian Remmelberger</span>, <span class="me">Eu Joe Wong</span>, <span class="n">Tony Li</span>, <span class="n">Vlad Koblicica</span>, <span class="n">Xiangtian Shi</span>, <span class="n">Zhuoheng Wang</span></p>
+    <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Chenyu Yang</span></p>
 
-    <figure class="hero-media">
-      <img class="media" src="../images/placeholder.svg" alt="">
-      <figcaption class="caption">Main figure, GIF or teaser video.</figcaption>
-    </figure>
+    <div class="lede"><h2>The Challenge</h2><p>One brick at a time, build the tallest, most stable tower possible.</p></div>
 
-    <section>
-      <h2>Overview</h2>
-      <p>A short paragraph on the problem, why it matters, and what you did. Two to four sentences is enough here.</p>
-    </section>
-
-    <section>
-      <h2>Approach</h2>
-      <p>How the method works: the model, the training setup, the robot. Add a diagram below if you have one.</p>
-      <div class="figure-grid">
-        <figure><img class="media" src="../images/placeholder.svg" alt=""><figcaption class="caption">Figure caption.</figcaption></figure>
-        <figure><img class="media" src="../images/placeholder.svg" alt=""><figcaption class="caption">Figure caption.</figcaption></figure>
+    <section class="highlights two">
+      <div class="hl">
+        <span class="hl-num">planner</span>
+        <h3>Where to place the brick?</h3>
+        <p>A future value network, trained with reinforcement learning on simulation data, scores each candidate placement by the tower&rsquo;s long-term height and stability, and provides the goal pose for the next brick.</p>
+      </div>
+      <div class="hl">
+        <span class="hl-num">policy</span>
+        <h3>How to get it there?</h3>
+        <p>A goal-conditioned policy, trained on over 1,200 teleoperated demonstrations, places each brick at the commanded pose with a Franka arm and Orca V2 hand.</p>
       </div>
     </section>
 
-    <section>
-      <h2>Results</h2>
-      <p>What worked, with numbers or a plot, and what you learned.</p>
+    <h2 class="tasks-heading">Results</h2>
+
+    <section class="task task-split">
+      <div class="split-text">
+        <h3>Learning in simulation <span class="tag tag-video">video</span></h3>
+        <p>The future value network learns with reinforcement learning from towers built in simulation.</p>
+      </div>
+      <div class="video-wrap r34">
+        <video controls playsinline preload="none" poster="../videos/towers_sim_poster.jpg">
+          <source src="../videos/towers_sim.mp4" type="video/mp4">
+        </video>
+      </div>
     </section>
 
-    <section>
-      <h2>Video</h2>
+    <section class="task">
+      <h3>Planning horizon <span class="tag tag-video">video</span></h3>
+      <p>A 3-brick planning horizon (left) against a 16-brick horizon (right). Planning further ahead builds a taller tower.</p>
       <div class="video-wrap">
-        <!-- Replace the image with a YouTube embed, e.g.
-             <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
-        <img src="../images/placeholder.svg" alt="">
+        <video controls playsinline preload="none" poster="../videos/towers_horizon_poster.jpg">
+          <source src="../videos/towers_horizon.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="task">
+      <h3>Placing at the planned pose <span class="tag tag-video">video</span></h3>
+      <p>The policy places each brick at the pose chosen by the planner, shown as the highlighted overlay.</p>
+      <div class="video-wrap r43">
+        <video controls playsinline preload="none" poster="../videos/towers_planned_pose_poster.jpg">
+          <source src="../videos/towers_planned_pose.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="task task-split">
+      <div class="split-text">
+        <h3>Full system <span class="tag tag-video">video</span></h3>
+        <p>Planner and policy together build a full tower, brick by brick (6&times; speed).</p>
+      </div>
+      <div class="video-wrap r34">
+        <video controls playsinline preload="none" poster="../videos/towers_real_8_poster.jpg">
+          <source src="../videos/towers_real_8.mp4" type="video/mp4">
+        </video>
       </div>
     </section>
 

@@ -8,7 +8,7 @@
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     })();
   </script>
@@ -20,6 +20,7 @@
 <body class="sub">
   <nav class="nav">
     <div class="nav-inner">
+      <a class="brand" href="../index.html#about" aria-hidden="true" tabindex="-1">Eu Joe Wong</a>
       <div class="nav-links">
         <a href="../index.html#about">about</a>
         <a href="../index.html#projects">projects</a>
@@ -70,7 +71,7 @@
     </section>
 
     <nav class="next">
-      <a href="block-stacking.html">&larr; Block Stacking</a>
+      <a href="block-stacking.html">&larr; Building Tall and Stable Towers with Dexterous Hands</a>
       <a href="behavior-foundation-model.html">Discrete-Skill Behavior Foundation Model for Humanoid Whole-Body Control &rarr;</a>
     </nav>
   </main>

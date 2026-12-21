@@ -8,7 +8,7 @@
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     })();
   </script>
@@ -20,6 +20,7 @@
 <body class="sub">
   <nav class="nav">
     <div class="nav-inner">
+      <a class="brand" href="../index.html#about" aria-hidden="true" tabindex="-1">Eu Joe Wong</a>
       <div class="nav-links">
         <a href="../index.html#about">about</a>
         <a href="../index.html#projects">projects</a>
@@ -35,6 +36,7 @@
     <a class="back" href="../index.html#projects">&larr; all projects</a>
     <h1>Discrete-Skill Behavior Foundation Model for Humanoid Whole&#8209;Body Control</h1>
     <p class="meta"><em>Computational Robotics Lab, ETH Zürich</em> &middot; 2026</p>
+    <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Jin Cheng</span>, <span class="n">Tianxu An</span>, <span class="n">Dr. Taerim Yoon</span>, <span class="n">Prof. Stelian Coros</span></p>
     <p class="buttons"><span class="soon">paper &middot; coming soon</span></p>
 
     <section class="highlights">
@@ -102,7 +104,7 @@
 
     <nav class="next">
       <a href="eth-robocup.html">&larr; ETH RoboCup</a>
-      <a href="block-stacking.html">Block Stacking &rarr;</a>
+      <a href="block-stacking.html">Building Tall and Stable Towers with Dexterous Hands &rarr;</a>
     </nav>
   </main>
 

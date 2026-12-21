@@ -1,0 +1,315 @@
+{
+ "dtype": "float32-le",
+ "count": 3765867,
+ "tensors": {
+  "ch.net.0.b": {
+   "offset": 0,
+   "shape": [
+    256
+   ]
+  },
+  "ch.net.0.w": {
+   "offset": 256,
+   "shape": [
+    256,
+    126
+   ]
+  },
+  "ch.net.1.b": {
+   "offset": 32512,
+   "shape": [
+    256
+   ]
+  },
+  "ch.net.1.w": {
+   "offset": 32768,
+   "shape": [
+    256,
+    256
+   ]
+  },
+  "ch.net.2.b": {
+   "offset": 98304,
+   "shape": [
+    448
+   ]
+  },
+  "ch.net.2.w": {
+   "offset": 98752,
+   "shape": [
+    448,
+    256
+   ]
+  },
+  "ch.obs_mean": {
+   "offset": 213440,
+   "shape": [
+    93
+   ]
+  },
+  "ch.obs_var": {
+   "offset": 213533,
+   "shape": [
+    93
+   ]
+  },
+  "hl.conv0.b": {
+   "offset": 213626,
+   "shape": [
+    16
+   ]
+  },
+  "hl.conv0.w": {
+   "offset": 213642,
+   "shape": [
+    16,
+    1,
+    5,
+    5
+   ]
+  },
+  "hl.conv1.b": {
+   "offset": 214042,
+   "shape": [
+    32
+   ]
+  },
+  "hl.conv1.w": {
+   "offset": 214074,
+   "shape": [
+    32,
+    16,
+    3,
+    3
+   ]
+  },
+  "hl.conv2.b": {
+   "offset": 218682,
+   "shape": [
+    32
+   ]
+  },
+  "hl.conv2.w": {
+   "offset": 218714,
+   "shape": [
+    32,
+    32,
+    3,
+    3
+   ]
+  },
+  "hl.head.0.b": {
+   "offset": 227930,
+   "shape": [
+    256
+   ]
+  },
+  "hl.head.0.w": {
+   "offset": 228186,
+   "shape": [
+    256,
+    232
+   ]
+  },
+  "hl.head.1.b": {
+   "offset": 287578,
+   "shape": [
+    256
+   ]
+  },
+  "hl.head.1.w": {
+   "offset": 287834,
+   "shape": [
+    256,
+    256
+   ]
+  },
+  "hl.head.2.b": {
+   "offset": 353370,
+   "shape": [
+    448
+   ]
+  },
+  "hl.head.2.w": {
+   "offset": 353818,
+   "shape": [
+    448,
+    256
+   ]
+  },
+  "hl.proj.b": {
+   "offset": 468506,
+   "shape": [
+    128
+   ]
+  },
+  "hl.proj.w": {
+   "offset": 468634,
+   "shape": [
+    128,
+    192
+   ]
+  },
+  "ll.codebook": {
+   "offset": 493210,
+   "shape": [
+    32,
+    32
+   ]
+  },
+  "ll.prior_logvar.0.b": {
+   "offset": 494234,
+   "shape": [
+    512
+   ]
+  },
+  "ll.prior_logvar.0.w": {
+   "offset": 494746,
+   "shape": [
+    512,
+    93
+   ]
+  },
+  "ll.prior_logvar.1.b": {
+   "offset": 542362,
+   "shape": [
+    256
+   ]
+  },
+  "ll.prior_logvar.1.w": {
+   "offset": 542618,
+   "shape": [
+    256,
+    512
+   ]
+  },
+  "ll.prior_logvar.2.b": {
+   "offset": 673690,
+   "shape": [
+    32
+   ]
+  },
+  "ll.prior_logvar.2.w": {
+   "offset": 673722,
+   "shape": [
+    32,
+    256
+   ]
+  },
+  "ll.prior_logvar.mean": {
+   "offset": 681914,
+   "shape": [
+    93
+   ]
+  },
+  "ll.prior_logvar.var": {
+   "offset": 682007,
+   "shape": [
+    93
+   ]
+  },
+  "ll.prior_mu.0.b": {
+   "offset": 682100,
+   "shape": [
+    512
+   ]
+  },
+  "ll.prior_mu.0.w": {
+   "offset": 682612,
+   "shape": [
+    512,
+    93
+   ]
+  },
+  "ll.prior_mu.1.b": {
+   "offset": 730228,
+   "shape": [
+    256
+   ]
+  },
+  "ll.prior_mu.1.w": {
+   "offset": 730484,
+   "shape": [
+    256,
+    512
+   ]
+  },
+  "ll.prior_mu.2.b": {
+   "offset": 861556,
+   "shape": [
+    32
+   ]
+  },
+  "ll.prior_mu.2.w": {
+   "offset": 861588,
+   "shape": [
+    32,
+    256
+   ]
+  },
+  "ll.prior_mu.mean": {
+   "offset": 869780,
+   "shape": [
+    93
+   ]
+  },
+  "ll.prior_mu.var": {
+   "offset": 869873,
+   "shape": [
+    93
+   ]
+  },
+  "ll.trunk.0.b": {
+   "offset": 869966,
+   "shape": [
+    2048
+   ]
+  },
+  "ll.trunk.0.w": {
+   "offset": 872014,
+   "shape": [
+    2048,
+    125
+   ]
+  },
+  "ll.trunk.1.b": {
+   "offset": 1128014,
+   "shape": [
+    1024
+   ]
+  },
+  "ll.trunk.1.w": {
+   "offset": 1129038,
+   "shape": [
+    1024,
+    2048
+   ]
+  },
+  "ll.trunk.2.b": {
+   "offset": 3226190,
+   "shape": [
+    512
+   ]
+  },
+  "ll.trunk.2.w": {
+   "offset": 3226702,
+   "shape": [
+    512,
+    1024
+   ]
+  },
+  "ll.trunk.3.b": {
+   "offset": 3750990,
+   "shape": [
+    29
+   ]
+  },
+  "ll.trunk.3.w": {
+   "offset": 3751019,
+   "shape": [
+    29,
+    512
+   ]
+  }
+ }
+}

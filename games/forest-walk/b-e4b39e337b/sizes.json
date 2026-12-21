@@ -1,0 +1,19 @@
+{
+"assets/trunk.glb": 2472,
+"assets/crown_a.glb": 5288,
+"assets/crown_b.glb": 6160,
+"assets/crown_c.glb": 4428,
+"assets/crown_d.glb": 5280,
+"assets/log.glb": 16444,
+"assets/tuft_a.glb": 2352,
+"assets/tuft_b.glb": 2352,
+"assets/flowers_a.glb": 20080,
+"assets/flowers_b.glb": 20080,
+"assets/robot.glb": 3879144,
+"assets/polygon_sky.hdr": 444663,
+"sim/model.mjb": 95226,
+"sim/policy.bin": 15063468,
+"sim/policy.json": 3740,
+"sim/game.json": 26639,
+"sim/vendor/mujoco-3.17.0/mujoco.wasm": 10927842
+}

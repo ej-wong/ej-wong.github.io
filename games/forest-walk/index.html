@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Obstacle Avoidance</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="b-e4b39e337b/css/ui.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./b-e4b39e337b/vendor/three-0.170.0/build/three.module.min.js",
+        "three/addons/": "./b-e4b39e337b/vendor/three-0.170.0/examples/jsm/" } }
+  </script>
+  <script>
+    // Without modules (old browsers) or when a module fails to load, show a message, not a blank page.
+    (function () {
+      var timer = 0, shown = false;
+      window.__p049fail = function (msg) {
+        if (shown) return;
+        shown = true;
+        var show = function () {
+          var ui = document.getElementById('ui');
+          ui.insertAdjacentHTML('beforeend', '<div id="boot-error" class="overlay" data-mode="error"><div class="card">' +
+            '<div class="o-title">Obstacle Avoidance</div><div class="o-state">' + msg + '</div></div></div>');
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+      };
+      window.__p049started = function () {  // a slow start that did make it: drop the message
+        clearTimeout(timer);
+        var e = document.getElementById('boot-error');
+        if (e) e.remove();
+        shown = false;
+      };
+      if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+        window.__p049fail('This browser is too old for the game. Please use a current Chrome, Edge, Firefox or Safari.');
+        return;
+      }
+      timer = setTimeout(function () {
+        window.__p049fail('The game could not start. Check the connection and reload the page.');
+      }, 45000);
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="view" tabindex="0" aria-label="Obstacle Avoidance game view"></canvas>
+    <div id="ui"></div>
+  </div>
+  <script type="module" src="b-e4b39e337b/js/main.js"
+    onerror="window.__p049fail('The game could not be loaded. Check the connection and reload the page.')"></script>
+</body>
+</html>

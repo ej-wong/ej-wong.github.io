@@ -12,8 +12,11 @@
       var t = localStorage.getItem('theme');
       if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
+      // returning from a project page: hide until site.js has scrolled to the projects
+      if (/[?&]from=p-/.test(location.search)) document.documentElement.classList.add('arriving');
     })();
   </script>
+  <style>html.arriving body { visibility: hidden; }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
@@ -73,7 +76,7 @@
     <section id="projects" class="projects">
       <h2>projects</h2>
 
-      <article class="project">
+      <article class="project" id="p-bfm">
         <figure class="thumb"><video src="videos/bfm_thumb_loop.mp4" poster="images/bfm_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot running an obstacle course"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/behavior-foundation-model.html">Discrete-Skill Behaviour Foundation Model for Humanoid Whole&#8209;Body Control</a></h3>
@@ -81,11 +84,11 @@
           <p class="people"><a class="me" href="#about">Eu Joe Wong</a></p>
           <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Jin Cheng</span>, <span class="n">Tianxu An</span>, <span class="n">Dr. Taerim Yoon</span>, <span class="n">Prof. Stelian Coros</span></p>
           <p class="desc">A behaviour foundation model that learns a discrete set of whole-body skills from unlabeled human motion data. The skills are then recomposed to solve downstream tasks.</p>
-          <p class="buttons"><a href="projects/behavior-foundation-model.html">learn more</a><span class="soon">paper &middot; coming soon</span></p>
+          <p class="buttons"><a href="projects/behavior-foundation-model.html"><span class="lbl">learn more</span></a><span class="soon"><span class="lbl">paper &middot; in progress</span></span></p>
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" id="p-towers">
         <figure class="thumb"><video src="videos/block_stacking_thumb_loop.mp4" poster="images/block_stacking_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot hand stacking blocks"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/block-stacking.html">Building Tall and Stable Towers with Dexterous Hands</a></h3>
@@ -93,17 +96,17 @@
           <p class="people"><span class="n">Alessandro Sica</span>, <span class="n">Christian Remmelberger</span>, <a class="me" href="#about">Eu Joe Wong</a>, <span class="n">Tony Li</span>, <span class="n">Vlad Koblicica</span>, <span class="n">Xiangtian Shi</span>, <span class="n">Zhuoheng Wang</span></p>
           <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Chenyu Yang</span></p>
           <p class="desc">A Franka arm with an Orca V2 hand builds the tallest stable tower it can, one brick at a time. A learned future value network plans where each brick goes, and a policy trained on teleoperated demonstrations places it.</p>
-          <p class="buttons"><a href="projects/block-stacking.html">learn more</a></p>
+          <p class="buttons"><a href="projects/block-stacking.html"><span class="lbl">learn more</span></a></p>
         </div>
       </article>
 
-      <article class="project">
+      <article class="project" id="p-soccer">
         <figure class="thumb"><video src="videos/robocup_thumb_loop.mp4" poster="videos/robocup_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot dribbling a ball in simulation"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/eth-robocup.html">Learning Soccer Skills for the Booster K1 Humanoid</a></h3>
           <p class="meta"><em>NomadZ RoboCup Team, ETH Zürich</em> &middot; 2026</p>
           <p class="desc">Motion control team lead. Teaching humanoid soccer skills on the Booster K1.</p>
-          <p class="buttons"><a href="projects/eth-robocup.html">learn more</a></p>
+          <p class="buttons"><a href="projects/eth-robocup.html"><span class="lbl">learn more</span></a></p>
         </div>
       </article>
     </section>

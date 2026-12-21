@@ -108,3 +108,81 @@ document.querySelectorAll('.game').forEach(function (box) {
   var origStop = stop;
   stop = function () { exitFull(); origStop(); };
 });
+
+// Smooth in-page scrolling (header "about" / "projects") and the glide back to
+// a project card when returning from a project page (index.html?from=p-...).
+// One animation runs at a time; a new one takes over from the current
+// position and speed (cubic Hermite curve), so quick re-clicks stay smooth.
+(function () {
+  var html = document.documentElement;
+  var nav = document.querySelector('.nav');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = null, lastY = 0, lastT = 0, vel = 0; // vel in px per ms
+
+  function maxScroll() { return html.scrollHeight - innerHeight; }
+  function clamp(y) { return Math.max(0, Math.min(y, maxScroll())); }
+  // scroll position that puts el just below the top bar
+  function sectionY(el) {
+    return clamp(el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 24);
+  }
+
+  function stop() { anim = null; vel = 0; html.style.scrollBehavior = ''; }
+  function frame(now) {
+    if (!anim) return;
+    var a = anim, u = Math.min(1, (now - a.t0) / a.dur), u2 = u * u, u3 = u2 * u;
+    var y = (2*u3 - 3*u2 + 1) * a.p0 + (u3 - 2*u2 + u) * a.m0 + (3*u2 - 2*u3) * a.p1;
+    if (lastT) vel = (y - lastY) / Math.max(1, now - lastT);
+    lastY = y; lastT = now;
+    scrollTo(0, y);
+    if (u < 1) requestAnimationFrame(frame);
+    else { history.replaceState(null, '', a.url); stop(); }
+  }
+  function glideTo(p1, url) {
+    var p0 = scrollY, dist = Math.abs(p1 - p0);
+    if (reduce || (dist < 1 && !anim)) { scrollTo(0, p1); history.replaceState(null, '', url); return; }
+    var dur = Math.min(1250, 700 + dist * 0.3);
+    var running = !!anim;
+    html.style.scrollBehavior = 'auto';
+    anim = { p0: p0, p1: p1, m0: (running ? vel : 0) * dur, t0: performance.now(), dur: dur, url: url };
+    lastY = p0; lastT = 0;
+    if (!running) requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    glideTo(id === 'about' ? 0 : sectionY(el), '#' + id);
+  });
+  // the reader takes over: stop on wheel, touch or keys
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    addEventListener(ev, function () { if (anim) stop(); }, { passive: true });
+  });
+
+  // Returning from a project page. The <head> script hid the page
+  // (html.arriving) so the top of the page never flashes.
+  var m = /[?&]from=(p-[a-z]+)/.exec(location.search);
+  var card = m && document.getElementById(m[1]);
+  var projects = document.getElementById('projects');
+  if (!card || !projects) { html.classList.remove('arriving'); return; }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  history.replaceState(null, '', location.pathname);
+  // compact top bar right away (no shrink transition nudging the page)
+  html.classList.add('no-anim');
+  if (nav) nav.classList.add('scrolled');
+  html.style.scrollBehavior = 'auto';
+  scrollTo(0, sectionY(projects));
+  html.style.scrollBehavior = '';
+  html.classList.remove('arriving');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('no-anim'); }); });
+  // after fonts settle, glide down to centre the card (never upwards)
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    setTimeout(function () {
+      var r = card.getBoundingClientRect();
+      var y = clamp(r.top + scrollY - (innerHeight - r.height) / 2);
+      if (y > scrollY) glideTo(y, location.pathname);
+    }, 120);
+  });
+})();

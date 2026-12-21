@@ -51,6 +51,9 @@ export class UI {
     this.keys.append(cluster, el('div', 'legend', '<span><b>&uarr;</b> walk</span><span><b>&darr;</b> back</span><span><b>&larr; &rarr;</b> turn</span>'));
     this.toastBox = el('div', 'toasts');
     this.joy = this.makeJoystick();
+    // Touch devices get the joystick, also where the browser does not report a coarse pointer.
+    const touch = () => matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+    document.documentElement.classList.toggle('touch', touch());
     root.append(this.title, this.restartBtn, this.keys, this.joy, this.toastBox);
 
     const ticks = Array.from({ length: numCodes }, (_, i) => {

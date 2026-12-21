@@ -358,11 +358,11 @@ html.game-open, html.game-open body { overflow: hidden; }
 .video-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .project-page .people { margin: 2px 0 0; color: var(--soft); font-size: 16.5px; line-height: 1.7; }
 .project-page .people.sup { margin-top: 6px; }
-.project-page .people .me { color: var(--text); font-weight: 600; }
+.project-page .people .me { font-weight: inherit; }
 .project-page .people + .buttons { margin-top: 16px; }
 .project-text .people { margin: 0 0 8px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .project-text .people + .people.sup { margin-top: -4px; }
-.project-text .people .me { color: var(--text); font-weight: 600; }
+.project-text .people .me { font-weight: inherit; position: relative; z-index: 2; }
 
 /* name in the top bar: appears only once the page's own name heading has scrolled under the bar */
 .brand {
@@ -376,10 +376,48 @@ html.game-open, html.game-open body { overflow: hidden; }
 .project-page .lede { margin: 56px 0 0; }
 .project-page .lede h2 { margin: 0 0 10px; }
 .lede-label { display: block; color: var(--accent); font-size: 19px; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 6px; }
-.lede p { margin: 0; font-size: 25px; font-weight: 400; line-height: 1.3; letter-spacing: -0.2px; color: var(--text); max-width: 30ch; text-wrap: balance; }
+.lede p { margin: 0; font-size: 25px; font-weight: 400; line-height: 1.3; letter-spacing: -0.2px; color: var(--text); text-wrap: pretty; }
 .project-page .lede + .highlights { margin-top: 28px; }
 .task-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
 .task-split .video-wrap { margin-top: 0; }
 @media (max-width: 700px) { .task-split { grid-template-columns: 1fr; gap: 0; } .task-split .video-wrap { margin-top: 16px; } }
 .people .n, .people .me { white-space: nowrap; }
 .people .sup-label { color: var(--soft); opacity: .75; }
+
+/* learn more: a soft gloss sweeps across every few seconds so it reads as clickable */
+.buttons a { position: relative; overflow: hidden; isolation: isolate; }
+.buttons a::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+  transform: skewX(-18deg) translateX(0); animation: btn-gloss 4.2s cubic-bezier(.4,0,.4,1) infinite;
+}
+[data-theme="dark"] .buttons a::before { background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%); }
+.project:nth-of-type(2) .buttons a::before { animation-delay: 0.5s; }
+.project:nth-of-type(3) .buttons a::before { animation-delay: 1s; }
+@keyframes btn-gloss {
+  0% { transform: skewX(-18deg) translateX(0); }
+  81%, 100% { transform: skewX(-18deg) translateX(400%); }
+}
+.buttons a:hover::before { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .buttons a::before { animation: none; opacity: 0; } }
+/* hovering anywhere on a project card highlights its learn more button too */
+.project:hover .buttons a { color: var(--accent); background: var(--chip-hover); }
+.project:hover .buttons a::after { transform: translateX(3px); opacity: 1; }
+.project:hover .buttons a::before { animation: none; opacity: 0; }
+.video-wrap.wide { aspect-ratio: 2640 / 540; }
+.project-page .lede.ongoing { margin-top: 64px; }
+.video-wrap.dribble { aspect-ratio: 832 / 432; }
+/* own name in author lists: teal link, semibold, soft underline */
+.project-page .people a.me, .project-text .people a.me { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.people a.me:hover { text-decoration-color: var(--accent); }
+.video-wrap.dtrain { aspect-ratio: 832 / 464; }
+.video-pair { align-items: start; }
+.video-pair .video-wrap.dribble, .video-pair .video-wrap.dtrain { aspect-ratio: 2 / 1; }
+.video-wrap.dribble video, .video-wrap.dtrain video { object-fit: cover; }
+.game-play-text { position: relative; top: 0.15em; }  /* lowercase serif sits high: centre the x-height on the icon */
+/* phones: stack paired boxes and videos instead of squeezing them side by side */
+@media (max-width: 680px) {
+  .highlights.two, .video-pair { grid-template-columns: 1fr; }
+  .video-pair { gap: 14px; }
+  .task h3 { flex-wrap: wrap; row-gap: 4px; }
+}

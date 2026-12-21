@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ETH RoboCup | Eu Joe Wong</title>
+  <title>Learning Soccer Skills for the Booster K1 Humanoid | Eu Joe Wong</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <meta name="description" content="Eu Joe Wong, MSc Mechanical Engineering at ETH Zürich. Robot learning for humanoids.">
   <script>
     (function () {
@@ -34,45 +36,85 @@
 
   <main class="project-page">
     <a class="back" href="../index.html#projects">&larr; all projects</a>
-    <h1>ETH RoboCup</h1>
-    <p class="meta"><em>NomadZ, ETH Zürich</em> &middot; 2026</p>
+    <h1>Learning Soccer Skills for the Booster K1 Humanoid</h1>
+    <p class="meta"><em>NomadZ RoboCup Team, ETH Zürich</em> &middot; 2026</p>
 
-    <figure class="hero-media">
-      <img class="media" src="../images/placeholder.svg" alt="">
-      <figcaption class="caption">Main figure, GIF or teaser video.</figcaption>
-    </figure>
+    <div class="lede"><h2>The Challenge</h2><p>Teach a small humanoid to play soccer from human motion data.</p></div>
 
-    <section>
-      <h2>Overview</h2>
-      <p>A short paragraph on the problem, why it matters, and what you did. Two to four sentences is enough here.</p>
-    </section>
-
-    <section>
-      <h2>Approach</h2>
-      <p>How the method works: the model, the training setup, the robot. Add a diagram below if you have one.</p>
-      <div class="figure-grid">
-        <figure><img class="media" src="../images/placeholder.svg" alt=""><figcaption class="caption">Figure caption.</figcaption></figure>
-        <figure><img class="media" src="../images/placeholder.svg" alt=""><figcaption class="caption">Figure caption.</figcaption></figure>
+    <section class="highlights two">
+      <div class="hl">
+        <span class="hl-num">motion data</span>
+        <h3>Where do the motions come from?</h3>
+        <p>Human soccer videos are turned into robot motions. GVHMR recovers the 3D human motion from video, and GMR retargets it onto the Booster K1.</p>
+      </div>
+      <div class="hl">
+        <span class="hl-num">policy</span>
+        <h3>How does the robot learn them?</h3>
+        <p>Policies are trained with data-driven reinforcement learning, using adversarial motion priors (AMP), score-matching motion priors (SMP), Conditional-VAE methods, and more.</p>
       </div>
     </section>
 
-    <section>
-      <h2>Results</h2>
-      <p>What worked, with numbers or a plot, and what you learned.</p>
+    <h2 class="tasks-heading">Results</h2>
+
+    <section class="task">
+      <h3>From video to robot <span class="tag tag-video">video</span></h3>
+      <p>A human dribble recorded on video (left), recovered as 3D motion with GVHMR (middle), and retargeted onto the Booster K1 with GMR (right).</p>
+      <div class="video-wrap wide">
+        <video controls playsinline preload="none" poster="../videos/k1_retarget_poster.jpg">
+          <source src="../videos/k1_retarget.mp4" type="video/mp4">
+        </video>
+      </div>
     </section>
 
-    <section>
-      <h2>Video</h2>
+    <section class="task">
+      <h3>Dribbling in simulation <span class="tag tag-video">video</span></h3>
+      <p>Using the retargeted dribbling motion data above, AMP trains a dribbling policy in Isaac Lab across thousands of robots simulated in parallel (left). Tested sim-to-sim in MuJoCo, the policy keeps control of the ball even while boxes are thrown at it (right).</p>
+      <div class="video-pair">
+        <div class="video-wrap dtrain">
+          <video controls playsinline preload="none" poster="../videos/k1_dribble_train_poster.jpg">
+            <source src="../videos/k1_dribble_train.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-wrap dribble">
+          <video controls playsinline preload="none" poster="../videos/k1_dribble_robust_poster.jpg">
+            <source src="../videos/k1_dribble_robust.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="task">
+      <h3>Locomotion in simulation <span class="tag tag-video">video</span></h3>
+      <p>A locomotion policy following velocity commands in MuJoCo.</p>
       <div class="video-wrap">
-        <!-- Replace the image with a YouTube embed, e.g.
-             <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
-        <img src="../images/placeholder.svg" alt="">
+        <video controls playsinline preload="none" poster="../videos/k1_locomotion_poster.jpg">
+          <source src="../videos/k1_locomotion.mp4" type="video/mp4">
+        </video>
       </div>
     </section>
+
+    <section class="task">
+      <h3>Real-world deployment and robustness <span class="tag tag-video">video</span></h3>
+      <p>The locomotion policy running on the real Booster K1 (left). When kicked from different directions, the robot catches itself and stays on its feet (right).</p>
+      <div class="video-pair">
+        <div class="video-wrap">
+          <video controls playsinline preload="none" poster="../videos/k1_real_walk_poster.jpg">
+            <source src="../videos/k1_real_walk.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-wrap">
+          <video controls playsinline preload="none" poster="../videos/k1_real_kick_poster.jpg">
+            <source src="../videos/k1_real_kick.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <div class="lede ongoing"><h2>Ongoing Work</h2><p>Goalkeeping, passing, shooting, and getting-up motions.</p></div>
 
     <nav class="next">
       <a href="block-stacking.html">&larr; Building Tall and Stable Towers with Dexterous Hands</a>
-      <a href="behavior-foundation-model.html">Discrete-Skill Behavior Foundation Model for Humanoid Whole-Body Control &rarr;</a>
+      <a href="behavior-foundation-model.html">Discrete-Skill Behaviour Foundation Model for Humanoid Whole-Body Control &rarr;</a>
     </nav>
   </main>
 

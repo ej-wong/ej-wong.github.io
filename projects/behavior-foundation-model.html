@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discrete-Skill Behavior Foundation Model for Humanoid Whole-Body Control | Eu Joe Wong</title>
+  <title>Discrete-Skill Behaviour Foundation Model for Humanoid Whole-Body Control | Eu Joe Wong</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <meta name="description" content="Eu Joe Wong, MSc Mechanical Engineering at ETH Zürich. Robot learning for humanoids.">
   <script>
     (function () {
@@ -34,10 +36,13 @@
 
   <main class="project-page">
     <a class="back" href="../index.html#projects">&larr; all projects</a>
-    <h1>Discrete-Skill Behavior Foundation Model for Humanoid Whole&#8209;Body Control</h1>
+    <h1>Discrete-Skill Behaviour Foundation Model for Humanoid Whole&#8209;Body Control</h1>
     <p class="meta"><em>Computational Robotics Lab, ETH Zürich</em> &middot; 2026</p>
+    <p class="people"><a class="me" href="../index.html">Eu Joe Wong</a></p>
     <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Jin Cheng</span>, <span class="n">Tianxu An</span>, <span class="n">Dr. Taerim Yoon</span>, <span class="n">Prof. Stelian Coros</span></p>
     <p class="buttons"><span class="soon">paper &middot; coming soon</span></p>
+
+    <div class="lede"><h2>The Challenge</h2><p>Can one frozen behaviour foundation model be reused and adapted to new tasks?</p></div>
 
     <section class="highlights">
       <div class="hl">
@@ -48,7 +53,7 @@
       <div class="hl">
         <span class="hl-num">02</span>
         <h3>One frozen skill model</h3>
-        <p>The teacher is distilled into a behavior foundation model with a discrete set of skills, then frozen.</p>
+        <p>The teacher is distilled into a behaviour foundation model with a discrete set of skills, then frozen.</p>
       </div>
       <div class="hl">
         <span class="hl-num">03</span>
@@ -81,16 +86,16 @@
 
     <section class="task demo" id="demo">
       <h3>Obstacle avoidance <span class="tag tag-interactive">interactive</span></h3>
-      <p>Steer the robot to each beacon. The policy follows your commands and finds its own way around trees and logs.</p>
-      <p class="bonus"><b>Bonus:</b> try to collide with the trees and logs.</p>
-      <div class="game" data-src="../games/forest-walk/index.html?autoplay" data-title="Obstacle avoidance: steer a simulated humanoid robot">
+      <p>Steer the robot to each beacon. The policy follows your commands and automatically avoids obstacles in its path.</p>
+      <p class="bonus"><b>Bonus:</b> try to make the robot collide with the trees and logs.</p>
+      <div class="game" data-src="../games/forest-walk/index.html?autoplay&v=2" data-title="Obstacle avoidance: steer a simulated humanoid robot">
         <picture>
           <source srcset="../images/forest-walk-poster.webp" type="image/webp">
           <img class="game-poster" src="../images/forest-walk-poster.jpg" alt="The humanoid robot walking through the obstacle avoidance game" loading="lazy" decoding="async" width="1280" height="720">
         </picture>
         <button class="game-play" type="button">
           <span class="game-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="game-play-text">Click to Play</span>
+          <span class="game-play-text">click to play</span>
         </button>
       </div>
       <div class="game-bar">
@@ -103,7 +108,7 @@
     </section>
 
     <nav class="next">
-      <a href="eth-robocup.html">&larr; ETH RoboCup</a>
+      <a href="eth-robocup.html">&larr; Learning Soccer Skills for the Booster K1 Humanoid</a>
       <a href="block-stacking.html">Building Tall and Stable Towers with Dexterous Hands &rarr;</a>
     </nav>
   </main>

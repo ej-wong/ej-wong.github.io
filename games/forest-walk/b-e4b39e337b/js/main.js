@@ -2,7 +2,7 @@
 // (fixed courses); for tools only: test=1 (window.__p049 exposes the game), capture=1 (also no
 // animation loop; a driver steps frames), replay=<json url> (a recorded run instead of the sim).
 import { GameRenderer } from './render/renderer.js';
-import { UI } from './ui.js';
+import { UI } from './ui.js?v=2';
 import { trackFetches, loadSizes } from './loading.js';
 
 const params = new URLSearchParams(location.search);

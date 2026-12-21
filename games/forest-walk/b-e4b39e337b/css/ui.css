@@ -126,3 +126,26 @@ kbd {
 @media (max-width: 380px) {
   .title { display: none; }
 }
+
+/* Touch screens: thumb joystick (bottom left) replaces the arrow cluster. */
+.joy { display: none; }
+@media (pointer: coarse) {
+  .keys { display: none; }
+  .joy {
+    display: block; position: absolute; left: calc(var(--gap) * 1.2); bottom: calc(var(--gap) * 1.2);
+    width: clamp(104px, calc(132px * var(--u)), 150px); aspect-ratio: 1; border-radius: 50%;
+    pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+  }
+  .joy-ring {
+    position: absolute; inset: 0; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-line);
+    backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+  .joy-knob {
+    position: absolute; left: 50%; top: 50%; width: 42%; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .joy.active .joy-knob { background: var(--accent); box-shadow: 0 0 18px rgba(255, 194, 75, 0.6); }
+  .skill { top: calc(var(--gap) + 56px * var(--u)); bottom: auto; }
+}

@@ -61,8 +61,50 @@ document.querySelectorAll('.game').forEach(function (box) {
   if (actions) actions.addEventListener('click', function (e) {
     var a = e.target.dataset.action;
     if (a === 'stop') stop();
-    if (a === 'fullscreen' && box.requestFullscreen) box.requestFullscreen().then(function () {
-      if (frame) frame.contentWindow.focus();
+    if (a === 'fullscreen') enterFull();
+  });
+
+  // Fullscreen: the real API where it exists (desktop, Android), else (iPhone Safari has no
+  // element fullscreen) the game box is pinned over the whole page. An exit button sits inside.
+  var exitBtn = document.createElement('button');
+  exitBtn.type = 'button'; exitBtn.className = 'game-exit'; exitBtn.setAttribute('aria-label', 'Exit fullscreen');
+  exitBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  box.appendChild(exitBtn);
+  function focusGame() { try { if (frame) frame.contentWindow.focus(); } catch (e) {} }
+  function pseudoFull(on) {
+    box.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('game-open', on);
+  }
+  function enterFull() {
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    var done = function () {
+      box.classList.add('is-real-full');
+      try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
+      focusGame();
+    };
+    if (req) {
+      try {
+        var p = req.call(box);
+        if (p && p.then) p.then(done, function () { pseudoFull(true); focusGame(); });
+        else done();
+        return;
+      } catch (e) {}
+    }
+    pseudoFull(true); focusGame();
+  }
+  function exitFull() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }
+    pseudoFull(false);
+  }
+  exitBtn.addEventListener('click', exitFull);
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if (!(document.fullscreenElement || document.webkitFullscreenElement)) box.classList.remove('is-real-full');
     });
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-full')) pseudoFull(false); });
+  var origStop = stop;
+  stop = function () { exitFull(); origStop(); };
 });

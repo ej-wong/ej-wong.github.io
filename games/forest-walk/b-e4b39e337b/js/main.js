@@ -70,6 +70,7 @@ async function main() {
   const releaseAll = () => {  // keyboard and on-screen keys
     held.clear();
     ui.pressed.clear();
+    ui.resetJoy?.();
     ui.update(0, held, game.hl);
   };
   addEventListener('keydown', (e) => {

@@ -50,7 +50,8 @@ export class UI {
     }
     this.keys.append(cluster, el('div', 'legend', '<span><b>&uarr;</b> walk</span><span><b>&darr;</b> back</span><span><b>&larr; &rarr;</b> turn</span>'));
     this.toastBox = el('div', 'toasts');
-    root.append(this.title, this.restartBtn, this.keys, this.toastBox);
+    this.joy = this.makeJoystick();
+    root.append(this.title, this.restartBtn, this.keys, this.joy, this.toastBox);
 
     const ticks = Array.from({ length: numCodes }, (_, i) => {
       const a = (i / numCodes) * 2 * Math.PI - Math.PI / 2;
@@ -88,6 +89,42 @@ export class UI {
     this.playBtn = this.overlay.querySelector('.play');
     this.stateEl = this.overlay.querySelector('.o-state');
     this.barEl = this.overlay.querySelector('.bar');
+  }
+
+  // Touch screens: a thumb joystick instead of the arrow cluster. It feeds the same discrete keys
+  // (walk/back, turn left/right) the policy was trained on, through this.pressed.
+  makeJoystick() {
+    const joy = el('div', 'joy', '<div class="joy-ring"></div><div class="joy-knob"></div>');
+    const knob = joy.querySelector('.joy-knob');
+    const DEAD = 0.32;  // fraction of the radius before a direction counts
+    let id = null, cx = 0, cy = 0, r = 1;
+    const set = (dx, dy) => {
+      const d = Math.hypot(dx, dy), m = Math.min(1, d / r), ux = d ? dx / d : 0, uy = d ? dy / d : 0;
+      knob.style.transform = `translate(calc(-50% + ${(ux * m * r).toFixed(1)}px), calc(-50% + ${(uy * m * r).toFixed(1)}px))`;
+      const nx = ux * m, ny = uy * m;
+      for (const k of ['up', 'down', 'left', 'right']) this.pressed.delete(k);
+      if (ny < -DEAD) this.pressed.add('up');
+      if (ny > DEAD) this.pressed.add('down');
+      if (nx < -DEAD) this.pressed.add('left');
+      if (nx > DEAD) this.pressed.add('right');
+      joy.classList.toggle('active', id !== null);
+    };
+    joy.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      const b = joy.getBoundingClientRect();
+      cx = b.left + b.width / 2; cy = b.top + b.height / 2; r = b.width * 0.36;
+      id = ev.pointerId;
+      joy.setPointerCapture?.(ev.pointerId);
+      set(ev.clientX - cx, ev.clientY - cy);
+    });
+    joy.addEventListener('pointermove', (ev) => { if (ev.pointerId === id) set(ev.clientX - cx, ev.clientY - cy); });
+    const end = (ev) => { if (ev.pointerId !== id) return; id = null; set(0, 0); };
+    joy.addEventListener('pointerup', end);
+    joy.addEventListener('pointercancel', end);
+    joy.addEventListener('lostpointercapture', end);
+    joy.addEventListener('contextmenu', (ev) => ev.preventDefault());
+    this.resetJoy = () => { id = null; set(0, 0); };
+    return joy;
   }
 
   // mode: 'loading' | 'start' | 'paused' | 'error' | null (hidden); progress 0..1 while loading.

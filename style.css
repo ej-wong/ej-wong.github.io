@@ -274,7 +274,20 @@ body::after {
   background: var(--btn-bg); border: 1px solid var(--btn-border); box-shadow: var(--btn-shadow);
 }
 .game-btn:hover { color: var(--accent); border-color: var(--accent); }
-.game:fullscreen { border-radius: 0; }
+.game:fullscreen, .game.is-real-full { border-radius: 0; aspect-ratio: auto; width: 100%; height: 100%; }
+.game.is-full {
+  position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; height: 100dvh;
+  aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none;
+}
+html.game-open, html.game-open body { overflow: hidden; }
+.game-exit {
+  display: none; position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: 40px; height: 40px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: rgba(16, 24, 32, 0.5); border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.game-exit svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; fill: none; display: block; margin: auto; }
+.game.is-full .game-exit, .game.is-real-full .game-exit, .game:fullscreen .game-exit { display: block; }
 @media (max-width: 680px) {
   .game { aspect-ratio: 4 / 3; }
   .game-play { font-size: 17px; padding: 10px 18px 10px 10px; gap: 12px; }

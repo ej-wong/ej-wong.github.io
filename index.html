@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-dots">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,9 +9,7 @@
   <meta name="description" content="Eu Joe Wong, MSc Mechanical Engineering at ETH Zürich. Robot learning for humanoids.">
   <script>
     (function () {
-      var t = localStorage.getItem('theme');
-      if (!t) t = 'light';
-      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
       // returning from a project page: hide until site.js has scrolled to the projects
       if (/[?&]from=p-/.test(location.search)) document.documentElement.classList.add('arriving');
     })();
@@ -50,27 +48,27 @@
 
       <div class="about-body">
         <div class="about-text">
-        <p>
-          I'm a master student in Mechanical Engineering at <a href="https://ethz.ch">ETH Zürich</a>,
-          currently working on my semester project at the <a href="https://crl.ethz.ch">Computational Robotics Lab</a>.
-          Previously, I received my bachelor's degree in Mechanical Engineering at <a href="https://www.ucl.ac.uk/">University College London</a>.
-        </p>
-        <p>
-          I work on deep reinforcement learning, imitation learning, and representation learning
-          for humanoid and mobile robotics. My focus lies in developing controllable, agile, and
-          generalizable behaviours.
-        </p>
-        <p>
-          I also lead the motion control team for <a href="https://nomadz.ethz.ch/">NomadZ</a>, ETH's RoboCup soccer team.
-        </p>
-        <p>
-          Outside my work, I love movies, video games, skiing, and playing badminton.
-        </p>
-        <p class="contact">
-          <a href="mailto:jowong@student.ethz.ch">email</a>
-          <a href="https://github.com/ej-wong">github</a>
-          <a href="https://www.linkedin.com/in/eujoewong/" target="_blank" rel="noopener">linkedin</a>
-        </p>
+          <p>
+            I'm a master student in Mechanical Engineering at <a href="https://ethz.ch">ETH Zürich</a>,
+            currently working on my semester project at the <a href="https://crl.ethz.ch">Computational Robotics Lab</a>.
+            Previously, I received my bachelor's degree in Mechanical Engineering at <a href="https://www.ucl.ac.uk/">University College London</a>.
+          </p>
+          <p>
+            I work on deep reinforcement learning, imitation learning, and representation learning
+            for humanoid and mobile robotics. My focus lies in developing controllable, agile, and
+            generalizable behaviours.
+          </p>
+          <p>
+            I also lead the motion control team for <a href="https://nomadz.ethz.ch/">NomadZ</a>, ETH's RoboCup soccer team.
+          </p>
+          <p>
+            Outside my work, I love movies, video games, skiing, and playing badminton.
+          </p>
+          <p class="contact">
+            <a href="mailto:jowong@student.ethz.ch">email</a>
+            <a href="https://github.com/ej-wong">github</a>
+            <a href="https://www.linkedin.com/in/eujoewong/" target="_blank" rel="noopener">linkedin</a>
+          </p>
         </div>
         <figure class="portrait">
           <img src="images/profile.jpg" alt="Photo of Eu Joe Wong" width="260" height="300">
@@ -114,7 +112,7 @@
       <article class="project" id="p-towers">
         <figure class="thumb"><video src="videos/block_stacking_thumb_loop.mp4?v=2" poster="images/block_stacking_thumb_poster.jpg?v=2" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot hand stacking blocks"></video></figure>
         <div class="project-text">
-          <h3><a class="project-link" href="projects/block-stacking.html">Building Tall and Stable Towers with Dexterous Hands</a></h3>
+          <h3><a class="project-link" href="projects/block-stacking.html">Building Tall and Stable Towers with Hierarchical Planning and Control</a></h3>
           <p class="meta"><em>Soft Robotics Lab, ETH Zürich</em> &middot; 2026</p>
           <p class="people"><span class="n">Alessandro Sica</span>, <span class="n">Christian Remmelberger</span>, <a class="me" href="#about">Eu Joe Wong</a>, <span class="n">Tony Li</span>, <span class="n">Vlad Koblicica</span>, <span class="n">Xiangtian Shi</span>, <span class="n">Zhuoheng Wang</span></p>
           <p class="people sup"><span class="sup-label">supervised by</span> <span class="n">Chenyu Yang</span></p>
@@ -123,12 +121,34 @@
         </div>
       </article>
 
+      <article class="project" id="p-sorting">
+        <figure class="thumb"><video src="videos/cube_sorting_thumb_loop.mp4" poster="images/cube_sorting_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot arm and hand sorting coloured cubes"></video></figure>
+        <div class="project-text">
+          <h3><a class="project-link" href="projects/cube-sorting.html">Language-Conditioned Cube Sorting with Imitation Learning</a></h3>
+          <p class="meta"><em>Soft Robotics Lab, ETH Zürich</em> &middot; 2026</p>
+          <p class="people"><span class="n">Alessandro Sica</span>, <span class="n">Christian Remmelberger</span>, <a class="me" href="#about">Eu Joe Wong</a>, <span class="n">Tony Li</span>, <span class="n">Vlad Koblicica</span>, <span class="n">Xiangtian Shi</span>, <span class="n">Zhuoheng Wang</span></p>
+          <p class="desc">A Franka arm with an Orca V2 hand sorts cubes onto the slope of their colour. An ACT policy learned from teleoperated demonstrations, and a language encoder lets it follow free-text commands such as &ldquo;sort blue first, then yellow, then red&rdquo;.</p>
+          <p class="buttons"><a href="projects/cube-sorting.html"><span class="lbl">learn more</span></a></p>
+        </div>
+      </article>
+
+      <article class="project" id="p-rotation">
+        <figure class="thumb"><video src="videos/cube_rotation_thumb_loop.mp4" poster="images/cube_rotation_thumb_poster.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="Robot hand spinning a cube in its palm"></video></figure>
+        <div class="project-text">
+          <h3><a class="project-link" href="projects/cube-rotation.html">Fast In-Hand Cube Rotation with Reinforcement Learning</a></h3>
+          <p class="meta"><em>Soft Robotics Lab, ETH Zürich</em> &middot; 2026</p>
+          <p class="people"><span class="n">Alessandro Sica</span>, <span class="n">Christian Remmelberger</span>, <a class="me" href="#about">Eu Joe Wong</a>, <span class="n">Tony Li</span>, <span class="n">Vlad Koblicica</span>, <span class="n">Xiangtian Shi</span>, <span class="n">Zhuoheng Wang</span></p>
+          <p class="desc">Reinforcement learning policies trained only in simulation spin a cube in the palm of an Orca V2 hand at up to 45.8&nbsp;rpm. A vision policy recovers from pushes, and a distilled student rotates about all three axes.</p>
+          <p class="buttons"><a href="projects/cube-rotation.html"><span class="lbl">learn more</span></a></p>
+        </div>
+      </article>
+
       <article class="project" id="p-soccer">
         <figure class="thumb"><video src="videos/robocup_thumb_loop.mp4?v=2" poster="videos/robocup_thumb_poster.jpg?v=2" autoplay muted loop playsinline disablepictureinpicture aria-label="Humanoid robot dribbling a ball in simulation"></video></figure>
         <div class="project-text">
           <h3><a class="project-link" href="projects/eth-robocup.html">Learning Soccer Skills for the Booster K1 Humanoid</a></h3>
           <p class="meta"><em>NomadZ RoboCup Team, ETH Zürich</em> &middot; 2026</p>
-          <p class="desc">Motion control team lead. Teaching humanoid soccer skills on the Booster K1.</p>
+          <p class="desc">Motion control team lead. Teaching the Booster K1 humanoid soccer skills from human motion data, using adversarial motion priors (AMP), adversarial skill embeddings (ASE) and score-matching motion priors (SMP).</p>
           <p class="buttons"><a href="projects/eth-robocup.html"><span class="lbl">learn more</span></a></p>
         </div>
       </article>

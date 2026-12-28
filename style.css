@@ -326,7 +326,6 @@ body::after {
 .project-page .meta { font-size: 19px; margin: 10px 0 16px; }
 .project-page .people { margin: 2px 0 0; color: var(--soft); font-size: 16.5px; line-height: 1.7; }
 .project-page .people.sup { margin-top: 6px; }
-.project-page .people.role { margin-top: 2px; }
 .project-page .people + .buttons { margin-top: 16px; }
 .project-page h2 { font-size: 36px; line-height: 1.2; letter-spacing: -0.4px; margin: 52px 0 14px; }
 .project-page .tasks-heading { margin-top: 64px; }
